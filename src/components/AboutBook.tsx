@@ -36,88 +36,129 @@ export default function AboutBook() {
           {/* Left: Interactive 3D CSS Book Mockup with Floating Pedestal */}
           <div className="col-span-1 lg:col-span-5 flex flex-col items-center justify-center">
             
-            {/* The Floating Container */}
-            <div className="relative w-[280px] h-[380px] md:w-[310px] md:h-[410px] flex items-center justify-center group select-none">
+            {/* The Floating Container with Perspective */}
+            <div
+              className="relative w-[280px] h-[390px] md:w-[320px] md:h-[430px] flex items-center justify-center group select-none"
+              style={{ perspective: "1200px" }}
+            >
               
-              {/* Floating Animation Wrapper */}
-              <div className="animate-float-book relative z-10">
+              {/* Floating Animation Wrapper (preserves 3D context) */}
+              <div className="animate-float-book relative z-10" style={{ transformStyle: "preserve-3d", WebkitTransformStyle: "preserve-3d" }}>
                 
-                {/* 3D Book Box */}
+                {/* 3D Book Box (2:3 aspect matches the real front cover artwork) */}
                 <div 
-                  className="book-3d w-[220px] h-[300px] md:w-[240px] md:h-[330px] relative transition-transform duration-700 ease-out cursor-grab active:cursor-grabbing hover:transform"
-                  style={{
-                    perspective: "1000px",
-                    transformStyle: "preserve-3d",
-                  }}
+                  className="book-3d w-[220px] h-[330px] md:w-[240px] md:h-[360px] relative"
                 >
                   
-                  {/* Spine Side */}
+                  {/* Spine Side (-X face, exact 30px thickness) */}
                   <div 
-                    className="absolute bg-slate-950 text-slate-200 border-r border-slate-800 h-full overflow-hidden shadow-2xl"
+                    className="absolute bg-[#111317] h-full overflow-hidden shadow-2xl"
                     style={{
-                      width: "36px",
+                      width: "30px",
                       left: "0px",
                       top: "0px",
-                      transform: "rotateY(-90deg) translateZ(18px)",
-                      transformStyle: "preserve-3d",
+                      transform: "rotateY(-90deg) translateZ(15px)",
                       backfaceVisibility: "hidden",
+                      WebkitBackfaceVisibility: "hidden",
                     }}
                   >
                     <img 
                       src={bookCoverImg} 
                       alt="Spine of The Art Of Pretending: It Doesn't Hurt" 
-                      className="absolute top-0 left-0 h-full max-w-none object-cover"
+                      className="absolute top-0 left-0 h-full max-w-none"
                       style={{
-                        width: "900%",
+                        width: "915%",
                         height: "100%",
-                        transform: "translateX(0)",
+                        objectFit: "fill",
                       }}
                       referrerPolicy="no-referrer"
                     />
+                    <div className="absolute inset-0 bg-gradient-to-r from-black/25 via-transparent to-black/35 pointer-events-none"></div>
                   </div>
 
-                  {/* Page Edges Side (Right Side) */}
+                  {/* Page Edges Side (Right Side, +X face, width-independent) */}
                   <div 
-                    className="absolute bg-[#faf7f2] h-[97%] w-[32px] border-y border-slate-200 shadow-inner"
+                    className="absolute h-[98%] w-[28px] shadow-inner"
                     style={{
                       right: "0px",
-                      top: "1.5%",
-                      transform: "rotateY(90deg) translateZ(205px) translateX(16px)",
-                      borderRadius: "0 3px 3px 0"
+                      top: "1%",
+                      transform: "rotateY(90deg) translateZ(12px)",
+                      backfaceVisibility: "hidden",
+                      WebkitBackfaceVisibility: "hidden",
+                      backgroundColor: "#f3eee3",
+                      backgroundImage: "repeating-linear-gradient(to right, #f7f3ea 0px, #f7f3ea 1px, #e1d9ca 2px, #faf7f2 3px)",
                     }}
                   >
-                    {/* Simulated page line textures */}
-                    <div className="w-full h-full bg-repeating-linear-gradient opacity-20"></div>
+                    <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/20 pointer-events-none"></div>
                   </div>
 
-                  {/* Front Cover Face */}
-                  <div 
-                    className="absolute inset-0 w-full h-full rounded-r-md overflow-hidden shadow-2xl"
+                  {/* Top Page Edges (-Y face) */}
+                  <div
+                    className="absolute h-[28px]"
                     style={{
-                      transform: "translateZ(18px)",
-                      transformStyle: "preserve-3d",
+                      left: "1px",
+                      right: "2px",
+                      top: "0px",
+                      transform: "rotateX(90deg) translateZ(12px)",
                       backfaceVisibility: "hidden",
+                      WebkitBackfaceVisibility: "hidden",
+                      backgroundColor: "#f3eee3",
+                      backgroundImage: "repeating-linear-gradient(to bottom, #f7f3ea 0px, #f7f3ea 1px, #e1d9ca 2px, #faf7f2 3px)",
+                    }}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-r from-black/15 via-transparent to-black/10 pointer-events-none"></div>
+                  </div>
+
+                  {/* Bottom Page Edges (+Y face) */}
+                  <div
+                    className="absolute h-[28px]"
+                    style={{
+                      left: "1px",
+                      right: "2px",
+                      bottom: "0px",
+                      transform: "rotateX(-90deg) translateZ(12px)",
+                      backfaceVisibility: "hidden",
+                      WebkitBackfaceVisibility: "hidden",
+                      backgroundColor: "#ebe4d6",
+                      backgroundImage: "repeating-linear-gradient(to bottom, #ebe4d6 0px, #ebe4d6 1px, #d8cfbe 2px, #f0eadc 3px)",
+                    }}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-black/15 pointer-events-none"></div>
+                  </div>
+
+                  {/* Front Cover Face (+Z face, cropped cleanly to exclude baked-in spine) */}
+                  <div 
+                    className="absolute inset-0 w-full h-full rounded-r-[3px] overflow-hidden shadow-2xl bg-[#0b1622]"
+                    style={{
+                      transform: "translateZ(15px)",
+                      backfaceVisibility: "hidden",
+                      WebkitBackfaceVisibility: "hidden",
                     }}
                   >
                     <img 
                       src={bookCoverImg} 
                       alt="Front Cover of The Art Of Pretending: It Doesn't Hurt" 
-                      className="h-full w-full object-cover"
+                      className="absolute top-0 right-0 h-full max-w-none"
+                      style={{
+                        width: "112.44%",
+                        height: "100%",
+                        objectFit: "fill",
+                      }}
                       referrerPolicy="no-referrer"
                     />
-                    {/* Realistic glossy spine-fold overlay effect */}
-                    <div className="absolute top-0 left-0 w-3 h-full bg-gradient-to-r from-black/45 to-transparent"></div>
-                    <div className="absolute top-0 left-3 w-1.5 h-full bg-white/10"></div>
+                    {/* Subtle spine-fold highlight & glossy sheen */}
+                    <div className="absolute top-0 left-0 w-2.5 h-full bg-gradient-to-r from-black/35 to-transparent pointer-events-none"></div>
+                    <div className="absolute top-0 left-2.5 w-1 h-full bg-white/10 pointer-events-none"></div>
                     <div className="absolute inset-0 bg-gradient-to-tr from-black/10 via-white/5 to-white/10 pointer-events-none"></div>
                   </div>
 
-                  {/* Back Cover Face */}
+                  {/* Back Cover Face (-Z face) */}
                   <div 
-                    className="absolute inset-0 w-full h-full bg-[#08101a] rounded-l-md border border-slate-900 p-6 flex flex-col justify-between text-slate-300"
+                    className="absolute inset-0 w-full h-full bg-[#08101a] rounded-l-[3px] border border-slate-900 p-6 flex flex-col justify-between text-slate-300"
                     style={{
-                      transform: "rotateY(180deg) translateZ(18px)",
-                      transformStyle: "preserve-3d",
+                      transform: "rotateY(180deg) translateZ(15px)",
                       backfaceVisibility: "hidden",
+                      WebkitBackfaceVisibility: "hidden",
                     }}
                   >
                     <div className="flex flex-col space-y-3">
@@ -134,7 +175,6 @@ export default function AboutBook() {
                         <span className="font-mono text-[8px] text-slate-400">978-969-721-0</span>
                       </div>
                       <div className="w-10 h-10 bg-white p-0.5 rounded-sm">
-                        {/* Interactive Scan QR Code visual placeholder */}
                         <div className="w-full h-full bg-slate-950 flex items-center justify-center">
                           <span className="font-mono text-[6px] text-white text-center leading-none">QR CODE</span>
                         </div>
@@ -147,8 +187,8 @@ export default function AboutBook() {
               </div>
 
               {/* Glowing Pedestal Reflection & Drop Shadow */}
-              <div className="absolute bottom-[-15px] left-1/2 -translate-x-1/2 w-[160px] h-[15px] bg-black/40 rounded-full filter blur-[10px] animate-float-shadow z-0"></div>
-              <div className="absolute bottom-[-12px] left-1/2 -translate-x-1/2 w-[110px] h-[6px] bg-[#d4af37]/10 rounded-full filter blur-[6px] z-0"></div>
+              <div className="absolute bottom-[-12px] left-1/2 -translate-x-1/2 w-[170px] h-[16px] bg-black/45 rounded-full filter blur-[10px] animate-float-shadow z-0"></div>
+              <div className="absolute bottom-[-9px] left-1/2 -translate-x-1/2 w-[115px] h-[6px] bg-[#d4af37]/10 rounded-full filter blur-[6px] z-0"></div>
             </div>
 
             <p className="mt-8 font-mono text-[9px] uppercase tracking-[0.25em] text-[#8ba2b5] text-center max-w-xs leading-relaxed opacity-70">
